@@ -1,0 +1,493 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: #333;
+}
+
+.app {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  padding: 40px 0;
+  color: white;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+/* Counter */
+.counter {
+  text-align: center;
+}
+
+.counter h2 {
+  margin-bottom: 20px;
+}
+
+.counter-display {
+  font-size: 4rem;
+  font-weight: bold;
+  color: #667eea;
+  margin: 20px 0;
+}
+
+.counter-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.counter-buttons button {
+  padding: 12px 24px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.2s;
+}
+
+.counter-buttons button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.counter-buttons button:first-child {
+  background: #ef4444;
+  color: white;
+}
+
+.counter-buttons button:last-child {
+  background: #22c55e;
+  color: white;
+}
+
+/* Todo List */
+.todo-list h2 {
+  margin-bottom: 20px;
+}
+
+.backend-status {
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 0.875rem;
+}
+
+.backend-status.checking {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.backend-status.connected {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.backend-status.offline {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.error-message {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.add-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.add-form input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.add-form input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.add-btn {
+  padding: 12px 24px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+
+.add-btn:hover {
+  background: #5a67d8;
+}
+
+.todo-list ul {
+  list-style: none;
+}
+
+.todo-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  transition: background 0.2s;
+}
+
+.todo-list li:hover {
+  background: #f9fafb;
+}
+
+.todo-list li.completed span {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.todo-list li input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.todo-list li span {
+  flex: 1;
+}
+
+.todo-list li button {
+  background: #ef4444;
+  color: white;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.todo-list li:hover button {
+  opacity: 1;
+}
+
+.empty-state, .loading {
+  text-align: center;
+  color: #9ca3af;
+  padding: 40px;
+}
+
+footer {
+  text-align: center;
+  padding: 40px 0;
+  color: rgba(255,255,255,0.8);
+}
+
+/* Tab Navigation */
+.tab-navigation {
+  width: 100%;
+}
+
+.tab-list {
+  display: flex;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px;
+  border-radius: 12px 12px 0 0;
+  margin-bottom: 0;
+}
+
+.tab-button {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.tab-button:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+.tab-button:focus {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.tab-button.active {
+  background: white;
+  color: #667eea;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.tab-content {
+  background: white;
+  border-radius: 0 0 12px 12px;
+  min-height: 400px;
+}
+
+.tab-panel {
+  padding: 24px;
+}
+
+.tab-panel:focus {
+  outline: none;
+}
+
+.home-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.home-content .card {
+  box-shadow: none;
+  border: 1px solid #e5e7eb;
+}
+
+/* Game Shared Styles */
+.game-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 10px 16px;
+  background: #f3f4f6;
+  border-radius: 8px;
+}
+
+.game-info .score,
+.game-info .high-score {
+  font-weight: 600;
+  color: #374151;
+}
+
+.game-board {
+  position: relative;
+  margin: 0 auto 20px;
+  background: #1a1a2e;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.game-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  text-align: center;
+  gap: 10px;
+  z-index: 10;
+}
+
+.game-overlay p {
+  margin: 5px 0;
+}
+
+.game-overlay p:first-child {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.game-button {
+  padding: 10px 20px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s;
+  margin: 5px;
+}
+
+.game-button:hover {
+  background: #5a67d8;
+}
+
+.game-controls {
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.game-controls p {
+  margin: 4px 0;
+}
+
+.reset-button {
+  margin-top: 12px;
+}
+
+/* Snake Game Styles */
+.snake-game h2 {
+  text-align: center;
+  margin-bottom: 16px;
+  color: #1a1a2e;
+}
+
+.snake-board {
+  background: #1a1a2e;
+  border: 3px solid #333;
+}
+
+.snake-segment {
+  position: absolute;
+  background: #22c55e;
+  border-radius: 4px;
+  transition: none;
+}
+
+.snake-head {
+  background: #16a34a;
+  border-radius: 6px;
+}
+
+.snake-food {
+  position: absolute;
+  background: #ef4444;
+  border-radius: 50%;
+  animation: pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(0.9);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+/* 2048 Game Styles */
+.game-2048 h2 {
+  text-align: center;
+  margin-bottom: 16px;
+  color: #776e65;
+}
+
+.game-2048-board {
+  background: #bbada0;
+  padding: 10px;
+  border-radius: 8px;
+  width: fit-content;
+}
+
+.grid-2048 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.grid-row {
+  display: flex;
+  gap: 8px;
+}
+
+.tile {
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: transform 0.1s ease;
+}
+
+.tile-filled {
+  animation: pop 0.15s ease;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.game-won {
+  background: rgba(237, 197, 63, 0.9) !important;
+}
+
+.game-won p:first-child {
+  font-size: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .tab-list {
+    flex-direction: column;
+  }
+
+  .tab-button {
+    text-align: center;
+  }
+
+  .tile {
+    width: 55px;
+    height: 55px;
+    font-size: 1.2rem !important;
+  }
+
+  .snake-board {
+    transform: scale(0.8);
+    transform-origin: center top;
+  }
+
+  .game-controls {
+    font-size: 0.75rem;
+  }
+}

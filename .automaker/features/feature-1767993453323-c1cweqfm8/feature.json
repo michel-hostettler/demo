@@ -1,0 +1,22 @@
+{
+  "category": "Uncategorized",
+  "description": "Add Tab Navigation with Three Sections\n\nImplement a tabbed navigation system to organize content into three separate tabs within the application.\n\nRequirements:\n- Create a tab navigation component with three tabs labeled appropriately\n- Tab 1: Move all existing application content into this tab\n- Tab 2: Implement a Snake game (classic snake gameplay with keyboard controls, score tracking, and game over state)\n- Tab 3: Implement a 2048 game (4x4 grid, tile merging logic, score tracking, win/lose conditions)\n- Ensure tab state persists during the session (remember which tab is active)\n- Make tabs keyboard accessible (arrow keys or tab navigation)\n- Style tabs to clearly indicate active/inactive states\n- Ensure smooth transitions between tabs\n- Each game should be self-contained and reset when switching away and back\n\nEdge cases to consider:\n- Handle game state when switching between tabs (pause/resume or reset)\n- Ensure games don't run in background tabs (performance)\n- Responsive design for tab navigation on mobile devices",
+  "title": "Implement tabbed navigation with games",
+  "images": [],
+  "imagePaths": [],
+  "textFilePaths": [],
+  "skipTests": true,
+  "model": "opus",
+  "thinkingLevel": "none",
+  "branchName": "master",
+  "priority": 2,
+  "planningMode": "skip",
+  "requirePlanApproval": false,
+  "dependencies": [],
+  "titleGenerating": false,
+  "status": "waiting_approval",
+  "id": "feature-1767993453323-c1cweqfm8",
+  "startedAt": "2026-01-09T21:17:47.436Z",
+  "updatedAt": "2026-01-09T21:21:55.129Z",
+  "justFinishedAt": "2026-01-09T21:21:55.129Z"
+}
